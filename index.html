@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloadi for Android</title>
+<meta name="description" content="Anime, movies and live TV on your Android phone. Stream them, or download them to watch later.">
+<meta name="theme-color" content="#0B0F14">
+<meta property="og:title" content="Downloadi for Android">
+<meta property="og:description" content="Anime, movies and live TV on your phone. Stream them, or download them to watch later.">
+<meta property="og:image" content="https://jomaraggabao.github.io/downloadi/icon.png">
+<meta property="og:url" content="https://jomaraggabao.github.io/downloadi/">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #0B0F14;
+    --surface: #141A22;
+    --border: #232B36;
+    --text: #FFFFFF;
+    --muted: #B3B9C2;
+    --faint: #7C8591;
+    --accent: #FFC30F;
+    --on-accent: #000000;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  main {
+    width: 100%;
+    max-width: 880px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+  }
+  .intro { text-align: center; }
+  .icon { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 16px; }
+  h1 { font-size: 32px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.5px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  .tagline { color: var(--muted); margin: 0 auto 24px; max-width: 30em; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 360px;
+    min-height: 56px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 800;
+    font-size: 18px;
+    text-decoration: none;
+  }
+  .button:active { transform: scale(0.98); }
+  .button svg { width: 22px; height: 22px; flex: none; }
+  .meta { color: var(--faint); font-size: 14px; margin: 12px 0 0; }
+  .notice { color: var(--muted); margin: 0; }
+  .down h2 { font-size: 22px; }
+  .qr { display: none; text-align: center; }
+  .qr img { width: 220px; height: 220px; background: #fff; border-radius: 12px; padding: 10px; display: block; margin: 0 auto 12px; }
+  .qr p { margin: 0; color: var(--muted); }
+  .qr strong { color: var(--text); display: block; font-size: 18px; margin-bottom: 4px; }
+  ol { margin: 0; padding-left: 22px; color: var(--muted); }
+  ol li { margin: 0 0 10px; }
+  ol li:last-child { margin-bottom: 0; }
+  ol b { color: var(--text); }
+  footer { color: var(--faint); font-size: 13px; text-align: center; margin-top: 24px; max-width: 880px; }
+  [hidden] { display: none !important; }
+
+  /* On a computer: the QR beside the download, the steps below both. */
+  @media (min-width: 760px) {
+    main { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .steps { grid-column: 1 / -1; }
+    .qr { display: flex; flex-direction: column; justify-content: center; }
+    .intro { display: flex; flex-direction: column; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card intro">
+    <img class="icon" src="icon.png" alt="" width="96" height="96">
+    <h1>Downloadi</h1>
+    <p class="tagline">Anime, movies and live TV on your Android phone. Stream them, or download them to watch later.</p>
+
+    <p id="checking" class="notice">Getting the download ready...</p>
+
+    <div id="available" hidden>
+      <a id="download" class="button" href="https://github.com/JomarAggabao/downloadi/releases/latest/download/Downloadi.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Download for Android
+      </a>
+      <p class="meta" id="meta">Android 7 or newer</p>
+    </div>
+
+    <p id="soon" class="notice" hidden>The first version is almost ready. Check back soon.</p>
+
+    <div id="down" class="down" hidden>
+      <h2>Downloadi is not available right now</h2>
+      <p id="down-message" class="notice"></p>
+    </div>
+  </section>
+
+  <section class="card qr" id="qr" hidden>
+    <img src="qr.svg" alt="QR code that opens this page" width="220" height="220">
+    <p><strong>On your phone?</strong>Scan this with your phone's camera to open this page there.</p>
+  </section>
+
+  <section class="card steps" id="steps" hidden>
+    <h2>How to install</h2>
+    <ol>
+      <li><b>Tap Download</b> on your Android phone and wait for it to finish.</li>
+      <li><b>Open the file.</b> If your phone asks, allow your browser to install unknown apps, then go back and tap <b>Install</b>.</li>
+      <li>If Play Protect warns you, tap <b>More details</b>, then <b>Install anyway</b>. Downloadi isn't on the Play Store, so Google doesn't know it.</li>
+    </ol>
+  </section>
+</main>
+<footer>Android only. Downloadi is not on the Play Store.</footer>
+
+<script>
+  (function () {
+    var show = function (id, on) { document.getElementById(id).hidden = !on; };
+    var get = function (file) {
+      return fetch(file + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    };
+    Promise.all([get('status.json'), get('latest.json')]).then(function (found) {
+      var status = found[0] || {};
+      var latest = found[1];
+      show('checking', false);
+      // Taken down: no button, no QR - an old QR leads here too.
+      if (status.available === false) {
+        document.getElementById('down-message').textContent = status.message || 'Please check back later.';
+        show('down', true);
+        return;
+      }
+      show('qr', true);
+      if (!latest || !latest.versionName) { show('soon', true); return; }
+      var mb = latest.size ? ' · ' + Math.round(latest.size / 1048576) + ' MB' : '';
+      document.getElementById('meta').textContent = 'Version ' + latest.versionName + mb + ' · Android 7 or newer';
+      show('available', true);
+      show('steps', true);
+    });
+  })();
+</script>
+</body>
+</html>
